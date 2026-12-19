@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="165 165 920 920" width="920" height="920" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">ParkFlow</title>
+  <g fill="#1C3D5A">
+    <path id="p-monogram" d="M249 280 H795 A210 210 0 0 1 1005 490 V620 A210 210 0 0 1 795 830 H570 V966 Q570 970 566 970 H454 Q450 970 450 966 V714 Q450 710 454 710 H795 A90 90 0 0 0 885 620 V490 A90 90 0 0 0 795 400 H249 Q245 400 245 396 V284 Q245 280 249 280 Z"/>
+    <path id="route-arrow" d="M249 970 Q245 970 245 966 V695 A200 200 0 0 1 445 495 H730 V475 L840 555 L730 635 V615 H445 A80 80 0 0 0 365 695 V966 Q365 970 361 970 Z"/>
+  </g>
+</svg>

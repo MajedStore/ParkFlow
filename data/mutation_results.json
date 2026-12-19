@@ -1,0 +1,1075 @@
+{
+ "summary": {
+  "total": 54,
+  "caught": 54,
+  "survived": 0,
+  "timeout": 0,
+  "caught_by_assertion": 54,
+  "caught_by_crash_only": 0,
+  "pattern_missing": 0,
+  "compile_error": 0,
+  "original45": {
+   "total": 45,
+   "caught": 45,
+   "survived": 0,
+   "timeout": 0
+  },
+  "baseline": "SURVIVED"
+ },
+ "results": [
+  {
+   "id": "BASELINE",
+   "category": "none (sanity)",
+   "file": "src/simulation/pipeline.cpp",
+   "old": "Mode modeFrom(",
+   "new": "Mode modeFrom(",
+   "secs": 50.0,
+   "summary": "Sonuc: 66/66 test gecti, 478888 denetimin 478888 tanesi basarili.",
+   "failed": [],
+   "failedTests": 0,
+   "crashed": false,
+   "caughtBy": null,
+   "status": "SURVIVED"
+  },
+  {
+   "id": "ARITH-1",
+   "category": "arithmetic",
+   "file": "src/architecture/components.h",
+   "old": "case AluOp::SUB: r = a - b; v = ((a ^ b) & (a ^ r)) >> 31;",
+   "new": "case AluOp::SUB: r = a - b; v = 0;",
+   "secs": 50.7,
+   "summary": "Sonuc: 63/66 test gecti, 478888 denetimin 478828 tanesi basarili.",
+   "failed": [
+    "KALDI  BGE/CBGE taşmalı karşılaştırma: INT32_MIN/MAX, alınan ve alınmayan  (0.0 sn)",
+    "KALDI  CMP bayrakları: Z, N, V  (0.0 sn)",
+    "KALDI  taşan karşılaştırmada BLT/CBLT doğru  (0.0 sn)"
+   ],
+   "failedTests": 3,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "ARITH-2",
+   "category": "arithmetic",
+   "file": "src/architecture/components.h",
+   "old": "case AluOp::SHL: r = a << (b & 31);",
+   "new": "case AluOp::SHL: r = a << (b & 15);",
+   "secs": 51.7,
+   "summary": "Sonuc: 62/66 test gecti, 478888 denetimin 478538 tanesi basarili.",
+   "failed": [
+    "KALDI  BGE/CBGE taşmalı karşılaştırma: INT32_MIN/MAX, alınan ve alınmayan  (0.0 sn)",
+    "KALDI  aritmetik komutlar ve taşma  (0.0 sn)",
+    "KALDI  CMP bayrakları: Z, N, V  (0.0 sn)",
+    "KALDI  taşan karşılaştırmada BLT/CBLT doğru  (0.0 sn)"
+   ],
+   "failedTests": 4,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "ARITH-3",
+   "category": "arithmetic",
+   "file": "src/architecture/components.h",
+   "old": "case AluOp::SHR: r = a >> (b & 31);",
+   "new": "case AluOp::SHR: r = a >> (b & 15);",
+   "secs": 26.6,
+   "summary": "Sonuc: 48/66 test gecti, 332327 denetimin 328861 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.3 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (2.2 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.2 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)"
+   ],
+   "failedTests": 18,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "ARITH-4",
+   "category": "arithmetic",
+   "file": "src/architecture/components.h",
+   "old": "case AluOp::ADD: r = a + b;",
+   "new": "case AluOp::ADD: r = a + b + (b == 4096u);",
+   "secs": 33.3,
+   "summary": "Sonuc: 63/66 test gecti, 444064 denetimin 443994 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (2.2 sn)",
+    "KALDI  600 rastgele otopark: referans = A = B = C = 8 strateji  (0.3 sn)",
+    "KALDI  600 düzensiz yönlü graf: referans = A = B = C = 8 strateji  (4.4 sn)"
+   ],
+   "failedTests": 3,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "BRANCH-1",
+   "category": "branch",
+   "file": "src/architecture/control_unit.cpp",
+   "old": "case Cond::LT: return f.N != f.V;",
+   "new": "case Cond::LT: return f.N;",
+   "secs": 46.1,
+   "summary": "Sonuc: 64/66 test gecti, 478888 denetimin 478859 tanesi basarili.",
+   "failed": [
+    "KALDI  BGE/CBGE taşmalı karşılaştırma: INT32_MIN/MAX, alınan ve alınmayan  (0.0 sn)",
+    "KALDI  taşan karşılaştırmada BLT/CBLT doğru  (0.0 sn)"
+   ],
+   "failedTests": 2,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "BRANCH-2",
+   "category": "branch",
+   "file": "src/architecture/control_unit.cpp",
+   "old": "case Cond::GE: return f.N == f.V;",
+   "new": "case Cond::GE: return !f.N;",
+   "secs": 59.2,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478860 tanesi basarili.",
+   "failed": [
+    "KALDI  BGE/CBGE taşmalı karşılaştırma: INT32_MIN/MAX, alınan ve alınmayan  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "BRANCH-3",
+   "category": "branch",
+   "file": "src/architecture/cpu.cpp",
+   "old": "target_ = ev_.target = pc_ + 4 + uint32_t(cur_.imm) * 4;",
+   "new": "target_ = ev_.target = pc_ + uint32_t(cur_.imm) * 4;",
+   "secs": 52.1,
+   "summary": "test sureci ozetsiz sonlandi (cikis 3221225477); oncesinde 21 test KALDI",
+   "failed": [
+    "KALDI  programs/ klasöründeki örnekler  (0.0 sn)",
+    "KALDI  alınan dallanma öngetirme tamponunu boşaltır  (0.0 sn)",
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.4 sn)",
+    "KALDI  uygunluk: yalnızca en iç döngü; ileri dallanma bloğu; aday 0 kodu değiştirmez  (0.0 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.1 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (14.6 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (21.9 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.1 sn)"
+   ],
+   "failedTests": 21,
+   "crashed": true,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "DECODE-1",
+   "category": "decoding",
+   "file": "src/architecture/isa.cpp",
+   "old": "rx = (w >> 10) & 15;",
+   "new": "rx = (w >> 11) & 15;",
+   "secs": 25.1,
+   "summary": "test sureci ozetsiz sonlandi (cikis 3221225477); oncesinde 20 test KALDI",
+   "failed": [
+    "KALDI  kodlama-çözme tutarlılığı (20000 rastgele komut)  (0.0 sn)",
+    "KALDI  programs/ klasöründeki örnekler  (0.0 sn)",
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.5 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.1 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.1 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (10.0 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (1.9 sn)"
+   ],
+   "failedTests": 20,
+   "crashed": true,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "DECODE-2",
+   "category": "decoding",
+   "file": "src/architecture/isa.cpp",
+   "old": "case Fmt::LI: o.rd = rd; o.imm = signExtend(w, 18);",
+   "new": "case Fmt::LI: o.rd = rd; o.imm = signExtend(w, 17);",
+   "secs": 35.7,
+   "summary": "Sonuc: 47/66 test gecti, 235775 denetimin 231899 tanesi basarili.",
+   "failed": [
+    "KALDI  kodlama-çözme tutarlılığı (20000 rastgele komut)  (0.0 sn)",
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (2.2 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.2 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)"
+   ],
+   "failedTests": 19,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "DECODE-3",
+   "category": "decoding",
+   "file": "src/architecture/isa.cpp",
+   "old": "if (reserved) { err",
+   "new": "if (false && reserved) { err",
+   "secs": 68.6,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478887 tanesi basarili.",
+   "failed": [
+    "KALDI  geçersiz komut: tanımsız kod, ayrılmış bit, Base'de özel komut  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "MEM-1",
+   "category": "memory",
+   "file": "src/architecture/components.h",
+   "old": "uint32_t(b_[a + 1]) << 8 | uint32_t(b_[a + 2]) << 16",
+   "new": "uint32_t(b_[a + 2]) << 8 | uint32_t(b_[a + 1]) << 16",
+   "secs": 4.0,
+   "summary": "test sureci ozetsiz sonlandi (cikis 3221225477); oncesinde 21 test KALDI",
+   "failed": [
+    "KALDI  programs/ klasöründeki örnekler  (0.0 sn)",
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.0 sn)",
+    "KALDI  uygunluk: yalnızca en iç döngü; ileri dallanma bloğu; aday 0 kodu değiştirmez  (0.0 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (1.3 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.1 sn)"
+   ],
+   "failedTests": 21,
+   "crashed": true,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "MEM-2",
+   "category": "memory",
+   "file": "src/architecture/components.h",
+   "old": "if (addr & 3u) {",
+   "new": "if (false) {",
+   "secs": 64.1,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478887 tanesi basarili.",
+   "failed": [
+    "KALDI  bellek sınırı, hizasız erişim, program alanı koruması  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "MEM-3",
+   "category": "memory",
+   "file": "src/architecture/cpu.cpp",
+   "old": "if (!cfg_.harvard && sig.memWrite && aluOut_ < programBytes_)",
+   "new": "if (false)",
+   "secs": 63.3,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478887 tanesi basarili.",
+   "failed": [
+    "KALDI  bellek sınırı, hizasız erişim, program alanı koruması  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "MEM-4",
+   "category": "memory",
+   "file": "src/architecture/cpu.cpp",
+   "old": "m.poke(aluOut_, B_); ev_.memData = B_;",
+   "new": "m.poke(aluOut_ + (aluOut_ >= 0x4000 ? 4 : 0), B_); ev_.memData = B_;",
+   "secs": 57.2,
+   "summary": "Sonuc: 64/66 test gecti, 459746 denetimin 459742 tanesi basarili.",
+   "failed": [
+    "KALDI  uç durumlar: tek düğüm, yersiz, 31-33-64-1024 yer  (0.1 sn)",
+    "KALDI  600 rastgele otopark: referans = A = B = C = 8 strateji  (1.0 sn)"
+   ],
+   "failedTests": 2,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CUSTOM-1",
+   "category": "custom-instr",
+   "file": "src/architecture/cpu.cpp",
+   "old": "sig.aluSrcAScaled ? A_ << 2 : A_",
+   "new": "sig.aluSrcAScaled ? A_ << 1 : A_",
+   "secs": 7.9,
+   "summary": "test sureci ozetsiz sonlandi (cikis 3221225477); oncesinde 17 test KALDI",
+   "failed": [
+    "KALDI  programs/ klasöründeki örnekler  (0.0 sn)",
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.2 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (2.6 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.3 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)"
+   ],
+   "failedTests": 17,
+   "crashed": true,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CUSTOM-2",
+   "category": "custom-instr",
+   "file": "src/architecture/cpu.cpp",
+   "old": "cw.fused ? f : flags_",
+   "new": "flags_",
+   "secs": 19.4,
+   "summary": "Sonuc: 38/66 test gecti, 2435857 denetimin 2432521 tanesi basarili.",
+   "failed": [
+    "KALDI  programs/ klasöründeki örnekler  (0.0 sn)",
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.2 sn)",
+    "KALDI  uygunluk: yalnızca en iç döngü; ileri dallanma bloğu; aday 0 kodu değiştirmez  (0.0 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (6.7 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.7 sn)"
+   ],
+   "failedTests": 28,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CUSTOM-3",
+   "category": "custom-instr",
+   "file": "src/architecture/cpu.cpp",
+   "old": "if (cw.condMin) take_ = ControlUnit::evalCond(Cond::LT, f);",
+   "new": "if (cw.condMin) take_ = ControlUnit::evalCond(Cond::GE, f);",
+   "secs": 20.3,
+   "summary": "Sonuc: 40/66 test gecti, 2454915 denetimin 2451504 tanesi basarili.",
+   "failed": [
+    "KALDI  programs/ klasöründeki örnekler  (0.0 sn)",
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.3 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  bellek ayak izi: sığmayan problem çalıştırmadan önce reddedilir  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.1 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (6.9 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.6 sn)"
+   ],
+   "failedTests": 26,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CUSTOM-4",
+   "category": "custom-instr",
+   "file": "src/architecture/cpu.cpp",
+   "old": "ev_.wbReg = cur_.rx; ev_.wbVal = C_;",
+   "new": "ev_.wbReg = cur_.rx; ev_.wbVal = A_;",
+   "secs": 30.7,
+   "summary": "test sureci ozetsiz sonlandi (cikis 3221225477); oncesinde 19 test KALDI",
+   "failed": [
+    "KALDI  programs/ klasöründeki örnekler  (0.0 sn)",
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.4 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.3 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (13.8 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (2.0 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.1 sn)"
+   ],
+   "failedTests": 19,
+   "crashed": true,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CUSTOM-5",
+   "category": "custom-instr",
+   "file": "src/architecture/components.h",
+   "old": "case AluOp::BITX: r = (a >> (b & 31)) & 1u;",
+   "new": "case AluOp::BITX: r = (a >> (b & 15)) & 1u;",
+   "secs": 11.9,
+   "summary": "Sonuc: 57/66 test gecti, 352099 denetimin 351857 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (0.9 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.4 sn)",
+    "KALDI  uç durumlar: tek düğüm, yersiz, 31-33-64-1024 yer  (0.1 sn)",
+    "KALDI  600 rastgele otopark: referans = A = B = C = 8 strateji  (0.0 sn)",
+    "KALDI  600 düzensiz yönlü graf: referans = A = B = C = 8 strateji  (0.0 sn)",
+    "KALDI  rastgele işlem dizisinde değişmezler korunur (3 mod)  (2.6 sn)",
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)"
+   ],
+   "failedTests": 9,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "PREF-1",
+   "category": "prefetch",
+   "file": "src/architecture/cpu.cpp",
+   "old": "if (nextPc != seq) { pfValid_ = false; ev_",
+   "new": "if (nextPc != seq) { ev_",
+   "secs": 63.6,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478887 tanesi basarili.",
+   "failed": [
+    "KALDI  alınan dallanma öngetirme tamponunu boşaltır  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "PREF-2",
+   "category": "prefetch",
+   "file": "src/architecture/cpu.cpp",
+   "old": "ir_ = pfWord_; pfValid_ = false; cost = 0;",
+   "new": "ir_ = pfWord_; pfValid_ = false; cost = 1;",
+   "secs": 62.7,
+   "summary": "Sonuc: 61/66 test gecti, 481162 denetimin 463196 tanesi basarili.",
+   "failed": [
+    "KALDI  iz kayıtları gerçek durum değişimleriyle birebir (gölge model)  (0.0 sn)",
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)",
+    "KALDI  sayaçlar yürütmeden türetilir, tutarlı ve tekrarlanabilir  (0.2 sn)",
+    "KALDI  döngü modeli: belgelenen komut maliyetleri  (0.0 sn)",
+    "KALDI  öngetirme: ardışık isabet, dallanmada boşaltma, tek kapıda çakışma  (0.0 sn)"
+   ],
+   "failedTests": 5,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "PREF-3",
+   "category": "prefetch",
+   "file": "src/architecture/cpu.cpp",
+   "old": "if (!cfg_.harvard && lastTimed_ == Stage::MEM) {",
+   "new": "if (false) {",
+   "secs": 63.8,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478886 tanesi basarili.",
+   "failed": [
+    "KALDI  öngetirme: ardışık isabet, dallanmada boşaltma, tek kapıda çakışma  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CYC-1",
+   "category": "cycle-count",
+   "file": "src/architecture/control_unit.cpp",
+   "old": "return (s == Stage::OPREAD || s == Stage::PCUPD) ? 0 : 1;",
+   "new": "return (s == Stage::PCUPD) ? 0 : 1;",
+   "secs": 63.6,
+   "summary": "Sonuc: 63/66 test gecti, 481369 denetimin 481347 tanesi basarili.",
+   "failed": [
+    "KALDI  dönüşüm kaydı iki tarafı aynı yol için karşılaştırır  (0.0 sn)",
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)",
+    "KALDI  döngü modeli: belgelenen komut maliyetleri  (0.0 sn)"
+   ],
+   "failedTests": 3,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CYC-2",
+   "category": "cycle-count",
+   "file": "src/simulation/pipeline.cpp",
+   "old": "return cpu.harvard ? std::max(codeWords, dataWords) : codeWords + dataWords;",
+   "new": "return codeWords + dataWords;",
+   "secs": 63.6,
+   "summary": "Sonuc: 64/66 test gecti, 478888 denetimin 478868 tanesi basarili.",
+   "failed": [
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)",
+    "KALDI  yükleme maliyeti: Base = kod + veri, Harvard = en büyüğü  (0.0 sn)"
+   ],
+   "failedTests": 2,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CYC-3",
+   "category": "cycle-count",
+   "file": "src/architecture/control_unit.cpp",
+   "old": "if (cw.condMin) return take ? Stage::WB : Stage::PCUPD;",
+   "new": "if (cw.condMin) return Stage::WB;",
+   "secs": 19.8,
+   "summary": "Sonuc: 41/66 test gecti, 2454931 denetimin 2452024 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.2 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  bellek ayak izi: sığmayan problem çalıştırmadan önce reddedilir  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (0.9 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (7.0 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.6 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)"
+   ],
+   "failedTests": 25,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "CYC-4",
+   "category": "cycle-count",
+   "file": "src/architecture/cpu.cpp",
+   "old": "ctr_.cycles += uint64_t(cost);",
+   "new": "ctr_.cycles += uint64_t(cost) + (s == Stage::MEM && sig.memRead ? 1 : 0);",
+   "secs": 64.6,
+   "summary": "Sonuc: 60/66 test gecti, 478888 denetimin 442218 tanesi basarili.",
+   "failed": [
+    "KALDI  döngü adımı: 0 maliyetli aşamalar aynı döngüye katılır  (0.0 sn)",
+    "KALDI  iz kayıtları gerçek durum değişimleriyle birebir (gölge model)  (0.0 sn)",
+    "KALDI  mikro/döngü/komut adımları ve kesme noktası aynı sona ulaşır  (0.0 sn)",
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)",
+    "KALDI  sayaçlar yürütmeden türetilir, tutarlı ve tekrarlanabilir  (0.2 sn)",
+    "KALDI  döngü modeli: belgelenen komut maliyetleri  (0.0 sn)"
+   ],
+   "failedTests": 6,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "AI-1",
+   "category": "ai-selection",
+   "file": "src/optimization/ai_optimizer.cpp",
+   "old": "return d.expectedRel[size_t(a)] < d.expectedRel[size_t(b)];",
+   "new": "return d.expectedRel[size_t(a)] > d.expectedRel[size_t(b)];",
+   "secs": 62.0,
+   "summary": "Sonuc: 64/66 test gecti, 504273 denetimin 504229 tanesi basarili.",
+   "failed": [
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.1 sn)",
+    "KALDI  uygunluk kuralı modelin önüne geçer, güvenli geri dönüş  (0.0 sn)"
+   ],
+   "failedTests": 2,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "AI-2",
+   "category": "ai-selection",
+   "file": "src/optimization/ai_optimizer.cpp",
+   "old": "return {n, s, e / n, s > 0 ? fr / s : 0,",
+   "new": "return {n, s, e / n, s > 0 ? 1 - fr / s : 0,",
+   "secs": 63.2,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478887 tanesi basarili.",
+   "failed": [
+    "KALDI  öznitelik vektörü bağımsız elle hesaplanan değerlerle aynı  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "AI-3",
+   "category": "ai-selection",
+   "file": "src/optimization/ai_optimizer.cpp",
+   "old": "if (t.weight < 1) return",
+   "new": "if (false) return",
+   "secs": 65.3,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478883 tanesi basarili.",
+   "failed": [
+    "KALDI  uygunluk kuralı modelin önüne geçer, güvenli geri dönüş  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "AI-4",
+   "category": "ai-selection",
+   "file": "src/optimization/ai_optimizer.cpp",
+   "old": "const bool left = v <= n.threshold;",
+   "new": "const bool left = v > n.threshold;",
+   "secs": 59.5,
+   "summary": "Sonuc: 62/66 test gecti, 505085 denetimin 505028 tanesi basarili.",
+   "failed": [
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)",
+    "KALDI  eğitim algoritması bilinen kuralı öğrenir ve belirlenimcidir  (0.0 sn)",
+    "KALDI  görülmemiş senaryolarda en iyi sabit stratejiden kötü değil  (1.9 sn)",
+    "KALDI  uygunluk kuralı modelin önüne geçer, güvenli geri dönüş  (0.0 sn)"
+   ],
+   "failedTests": 4,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "OUT-1",
+   "category": "parking-output",
+   "file": "src/simulation/pipeline.cpp",
+   "old": "r.distance = int32_t(m.peek(out + O_DIST));",
+   "new": "r.distance = int32_t(m.peek(out + O_DIST)) + 1;",
+   "secs": 9.2,
+   "summary": "Sonuc: 49/66 test gecti, 314660 denetimin 310806 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  bellek ayak izi: sığmayan problem çalıştırmadan önce reddedilir  (0.1 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (3.7 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.4 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)"
+   ],
+   "failedTests": 17,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "OUT-2",
+   "category": "parking-output",
+   "file": "src/simulation/pipeline.cpp",
+   "old": "r.target = int32_t(m.peek(out + O_TARGET));",
+   "new": "r.target = int32_t(m.peek(out + O_TARGET)); if (r.target > 0) r.target -= 1;",
+   "secs": 9.3,
+   "summary": "Sonuc: 51/66 test gecti, 315647 denetimin 313066 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (3.4 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.4 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)",
+    "KALDI  uç durumlar: tek düğüm, yersiz, 31-33-64-1024 yer  (0.1 sn)"
+   ],
+   "failedTests": 15,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "OUT-3",
+   "category": "parking-output/tie",
+   "file": "src/assembly/ir.cpp",
+   "old": "emit(Op::CMP, 0, o.a, o.d, 0);\n                emit(Op::BGE, 0, 0, 0, 0, l);",
+   "new": "emit(Op::CMP, 0, o.d, o.a, 0);\n                emit(Op::BLT, 0, 0, 0, 0, l);",
+   "secs": 32.2,
+   "summary": "Sonuc: 57/66 test gecti, 429026 denetimin 427346 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (2.9 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.5 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  600 rastgele otopark: referans = A = B = C = 8 strateji  (0.1 sn)",
+    "KALDI  600 düzensiz yönlü graf: referans = A = B = C = 8 strateji  (0.1 sn)",
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)"
+   ],
+   "failedTests": 9,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "DATA-1",
+   "category": "data-packing",
+   "file": "src/optimization/data_engine.cpp",
+   "old": "edge.push_back(a.blocked ? 0u : uint32_t(a.weight) << 16 | uint32_t(a.to));",
+   "new": "edge.push_back(a.blocked ? 0u : uint32_t(a.weight + 1) << 16 | uint32_t(a.to));",
+   "secs": 11.3,
+   "summary": "Sonuc: 50/66 test gecti, 350472 denetimin 340784 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (2.9 sn)",
+    "KALDI  bit paketleme ve kenar paketleme doğruluğu  (0.0 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.5 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)"
+   ],
+   "failedTests": 16,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "DATA-2",
+   "category": "data-packing",
+   "file": "src/optimization/data_engine.cpp",
+   "old": "bits[k / 32] |= 1u << (k % 32);",
+   "new": "bits[k / 32] |= 1u << ((k + 1) % 32);",
+   "secs": 11.2,
+   "summary": "Sonuc: 53/66 test gecti, 352345 denetimin 348950 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (2.9 sn)",
+    "KALDI  bit paketleme ve kenar paketleme doğruluğu  (0.0 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.4 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)",
+    "KALDI  uç durumlar: tek düğüm, yersiz, 31-33-64-1024 yer  (0.1 sn)"
+   ],
+   "failedTests": 13,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "DATA-3",
+   "category": "data-packing",
+   "file": "src/optimization/data_engine.cpp",
+   "old": "const int scan = s.unroll4 ? (p.nodes + 3) / 4 * 4 : p.nodes;",
+   "new": "const int scan = s.unroll4 ? p.nodes / 4 * 4 : p.nodes;",
+   "secs": 32.4,
+   "summary": "Sonuc: 55/66 test gecti, 388886 denetimin 388226 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.4 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (3.4 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.4 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  uç durumlar: tek düğüm, yersiz, 31-33-64-1024 yer  (0.1 sn)",
+    "KALDI  600 rastgele otopark: referans = A = B = C = 8 strateji  (0.3 sn)",
+    "KALDI  600 düzensiz yönlü graf: referans = A = B = C = 8 strateji  (0.0 sn)",
+    "KALDI  varış: rezervasyon, tekil atama, sürüş ve park  (0.0 sn)"
+   ],
+   "failedTests": 11,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "ROUTE-1",
+   "category": "route",
+   "file": "src/simulation/pipeline.cpp",
+   "old": "for (uint32_t i = len; i-- > 0;) r.route",
+   "new": "for (uint32_t i = 0; i < len; ++i) r.route",
+   "secs": 8.8,
+   "summary": "Sonuc: 55/66 test gecti, 314694 denetimin 314399 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.2 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)",
+    "KALDI  600 rastgele otopark: referans = A = B = C = 8 strateji  (0.0 sn)",
+    "KALDI  600 düzensiz yönlü graf: referans = A = B = C = 8 strateji  (0.0 sn)",
+    "KALDI  varış: rezervasyon, tekil atama, sürüş ve park  (0.0 sn)"
+   ],
+   "failedTests": 11,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "ROUTE-2",
+   "category": "route",
+   "file": "src/assembly/parking_program.cpp",
+   "old": "c.set(\"dist\", v, w); c.set(\"prev\", v, u);",
+   "new": "c.set(\"dist\", v, w); c.set(\"prev\", v, e);",
+   "secs": 24.6,
+   "summary": "test sureci ozetsiz sonlandi (cikis 3221225477); oncesinde 16 test KALDI",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.3 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (19.7 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (1.2 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)",
+    "KALDI  600 rastgele otopark: referans = A = B = C = 8 strateji  (0.2 sn)"
+   ],
+   "failedTests": 16,
+   "crashed": true,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "ENG-1",
+   "category": "instr-engine",
+   "file": "src/optimization/instruction_engine.cpp",
+   "old": "b == Op::CBLT ? Op::CBGE : Op::CBLT; }",
+   "new": "b == Op::CBLT ? Op::CBGE : Op::CBGE; }",
+   "secs": 10.9,
+   "summary": "test sureci ozetsiz sonlandi (cikis 3221225477); oncesinde 17 test KALDI",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.3 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  128 geçiş birleşimi × 8 strateji park programında aynı sonuç  (4.5 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.6 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.1 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.1 sn)",
+    "KALDI  uç durumlar: tek düğüm, yersiz, 31-33-64-1024 yer  (0.3 sn)"
+   ],
+   "failedTests": 17,
+   "crashed": true,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "ENG-2",
+   "category": "instr-engine",
+   "file": "src/optimization/instruction_engine.cpp",
+   "old": "isFlagBranch(b.op) && !(live[k + 1] & FLAG_BIT)) {",
+   "new": "isFlagBranch(b.op)) {",
+   "secs": 62.7,
+   "summary": "Sonuc: 64/66 test gecti, 478888 denetimin 478417 tanesi basarili.",
+   "failed": [
+    "KALDI  güvenli olmayan durumda dokunulmaz  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.3 sn)"
+   ],
+   "failedTests": 2,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "ENG-3",
+   "category": "instr-engine",
+   "file": "src/optimization/instruction_engine.cpp",
+   "old": "const bool tempDead = !(live[k + 1] & (1u << a.rd));",
+   "new": "const bool tempDead = true;",
+   "secs": 65.8,
+   "summary": "Sonuc: 64/66 test gecti, 478888 denetimin 476888 tanesi basarili.",
+   "failed": [
+    "KALDI  güvenli olmayan durumda dokunulmaz  (0.0 sn)",
+    "KALDI  rastgele programlarda eşdeğerlik (3000 program)  (1.4 sn)"
+   ],
+   "failedTests": 2,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "SIM-1",
+   "category": "sim-state",
+   "file": "src/simulation/sim_session.cpp",
+   "old": "fresh.loadProgram(prog_.words); fresh.loadData(dataBase_, data_);",
+   "new": "fresh.loadProgram(prog_.words);",
+   "secs": 65.1,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478887 tanesi basarili.",
+   "failed": [
+    "KALDI  mikro/döngü/komut adımları ve kesme noktası aynı sona ulaşır  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "SIM-2",
+   "category": "sim-state",
+   "file": "src/simulation/sim_session.cpp",
+   "old": "if (e.stage == Stage::FETCH) events_.clear();",
+   "new": "",
+   "secs": 65.5,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478881 tanesi basarili.",
+   "failed": [
+    "KALDI  son komutun olayları: her komutta tek FETCH (eski olaylar temizlenir)  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "SIM-3",
+   "category": "sim-state",
+   "file": "src/simulation/sim_session.cpp",
+   "old": "breaks_.count(cpu_->pc() / 4)",
+   "new": "breaks_.count(cpu_->pc())",
+   "secs": 65.7,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478886 tanesi basarili.",
+   "failed": [
+    "KALDI  mikro/döngü/komut adımları ve kesme noktası aynı sona ulaşır  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "SIM-4",
+   "category": "sim-state",
+   "file": "src/simulation/sim_session.cpp",
+   "old": "ControlUnit::cycles(cpu_->stage()) == 0));",
+   "new": "false));",
+   "secs": 65.0,
+   "summary": "Sonuc: 65/66 test gecti, 478890 denetimin 475015 tanesi basarili.",
+   "failed": [
+    "KALDI  döngü adımı: 0 maliyetli aşamalar aynı döngüye katılır  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "SIM-5",
+   "category": "sim-display",
+   "file": "src/architecture/cpu.cpp",
+   "old": "ev_.aluA = !sig.aluSrcAUsed ? 0 :",
+   "new": "ev_.aluA = false ? 0 :",
+   "secs": 67.1,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478887 tanesi basarili.",
+   "failed": [
+    "KALDI  kullanılmayan ALU girişi etkin görünmez (LDI A kapısını kullanmaz)  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "MEM-5",
+   "category": "footprint",
+   "file": "src/optimization/data_engine.cpp",
+   "old": "if (need > have)",
+   "new": "if (false)",
+   "secs": 65.4,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478887 tanesi basarili.",
+   "failed": [
+    "KALDI  bellek ayak izi: sığmayan problem çalıştırmadan önce reddedilir  (0.5 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "LEARN-1",
+   "category": "learned-opt",
+   "file": "src/optimization/learned_optimizer.cpp",
+   "old": "x.in.op = inverse(x.in.op); x.target = exitLabel;",
+   "new": "x.target = exitLabel;",
+   "secs": 9.3,
+   "summary": "test sureci ozetsiz sonlandi (cikis 3221225477); oncesinde 16 test KALDI",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.1 sn)",
+    "KALDI  uygunluk: yalnızca en iç döngü; ileri dallanma bloğu; aday 0 kodu değiştirmez  (0.0 sn)",
+    "KALDI  belirlenimci karar, kaydet-yükle aynı model, bozuk dosya reddi, modelsiz geri dönüş  (0.0 sn)",
+    "KALDI  bellek ayak izi: sığmayan problem çalıştırmadan önce reddedilir  (0.0 sn)",
+    "KALDI  STUDENT_GUIDE_TR.md içindeki elle çözülen örnek  (0.0 sn)",
+    "KALDI  boş, kısmi, tam dolu, tek boş yer; üç otopark boyutu  (0.4 sn)",
+    "KALDI  eşit uzaklıkta küçük numaralı yer seçilir  (0.0 sn)",
+    "KALDI  kuş uçuşu değil sürüş mesafesi; kapalı ve ulaşılamaz yollar  (0.0 sn)"
+   ],
+   "failedTests": 16,
+   "crashed": true,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "LEARN-2",
+   "category": "learned-opt",
+   "file": "src/optimization/learned_optimizer.cpp",
+   "old": "if (inner.count(a.target)) a.target += sfx;",
+   "new": "",
+   "secs": 66.7,
+   "summary": "Sonuc: 65/66 test gecti, 478841 denetimin 478833 tanesi basarili.",
+   "failed": [
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "LEARN-3",
+   "category": "learned-opt",
+   "file": "src/optimization/learned_optimizer.cpp",
+   "old": "c[k].in.op = inverse(c[k].in.op); c[k].target = cold;",
+   "new": "c[k].target = cold;",
+   "secs": 63.8,
+   "summary": "Sonuc: 65/66 test gecti, 464848 denetimin 464810 tanesi basarili.",
+   "failed": [
+    "KALDI  her aday her bölgede referansla aynı sonucu verir (40 senaryo × 8 strateji)  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "LEARN-4",
+   "category": "learned-opt",
+   "file": "src/optimization/learned_optimizer.cpp",
+   "old": "if (d.valid[size_t(k)] && d.expectedRel[size_t(k)] < d.expectedRel[size_t(best)]) best = k;",
+   "new": "if (d.valid[size_t(k)] && d.expectedRel[size_t(k)] > d.expectedRel[size_t(best)]) best = k;",
+   "secs": 63.9,
+   "summary": "Sonuc: 65/66 test gecti, 482301 denetimin 482281 tanesi basarili.",
+   "failed": [
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "LEARN-5",
+   "category": "learned-opt",
+   "file": "src/optimization/learned_optimizer.cpp",
+   "old": "if (c.size() + size_t(factor - 1) * (j - b + 1) > MAX_WORDS) return false;",
+   "new": "",
+   "secs": 65.3,
+   "summary": "Sonuc: 64/66 test gecti, 478888 denetimin 478881 tanesi basarili.",
+   "failed": [
+    "KALDI  komut belleği sınırı: sığmayan açma reddedilir  (0.0 sn)",
+    "KALDI  uygulanamayan kural adayı: raporlanan seçim her zaman geçerli ve açıklamalı  (0.0 sn)"
+   ],
+   "failedTests": 2,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "LEARN-6",
+   "category": "learned-opt",
+   "file": "src/optimization/learned_optimizer.cpp",
+   "old": "double(c.inputWords) - double(code.size())",
+   "new": "double(code.size())",
+   "secs": 71.3,
+   "summary": "Sonuc: 64/66 test gecti, 478733 denetimin 478722 tanesi basarili.",
+   "failed": [
+    "KALDI  öznitelik vektörü bağımsız elle hesaplanan değerlerle aynı  (0.0 sn)",
+    "KALDI  altın kararlar: strateji yaprağı, seçim ve komut bölgesi seçimleri  (0.0 sn)"
+   ],
+   "failedTests": 2,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  },
+  {
+   "id": "LEARN-7",
+   "category": "learned-opt",
+   "file": "src/optimization/learned_optimizer.cpp",
+   "old": "d.chosen = d.valid[size_t(d.fixedChoice)] ? d.fixedChoice : 0;",
+   "new": "d.chosen = d.fixedChoice;",
+   "secs": 66.0,
+   "summary": "Sonuc: 65/66 test gecti, 478888 denetimin 478884 tanesi basarili.",
+   "failed": [
+    "KALDI  uygulanamayan kural adayı: raporlanan seçim her zaman geçerli ve açıklamalı  (0.0 sn)"
+   ],
+   "failedTests": 1,
+   "crashed": false,
+   "caughtBy": "assertion",
+   "status": "CAUGHT"
+  }
+ ]
+}
