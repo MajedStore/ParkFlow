@@ -11,4 +11,4 @@ test: build/tests
 	./build/tests
 run: build/parkflow
 	./build/parkflow serve
-.PHONY: all test run
+.PHONY: all test run 
